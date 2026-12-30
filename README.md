@@ -2,8 +2,6 @@
 
 ![Stegano: hide messages in images and audio files](https://git.sr.ht/~cedric/stegano/blob/master/docs/_static/images/banner.svg)
 
-[![Workflow](https://github.com/cedricbonhomme/Stegano/workflows/Python%20application/badge.svg?style=flat-square)](https://github.com/cedricbonhomme/Stegano/actions?query=workflow%3A%22Python+application%22)
-
 [Stegano](https://sr.ht/~cedric/stegano), a pure Python Steganography
 module.
 
