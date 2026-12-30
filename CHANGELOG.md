@@ -50,7 +50,7 @@
   Video Technology, vol. 16, no. 3, pp. 354-362, 2006
   ([doi:10.1109/TCSVT.2006.869964](https://doi.org/10.1109/TCSVT.2006.869964)).
   Thanks to Eesh Saxena
-  ([#71](https://github.com/cedricbonhomme/Stegano/pull/71)).
+  (GitHub PR #71).
 
 
 ### 2.4.1 (2026-03-27)
@@ -64,7 +64,7 @@
 ### 2.4.0 (2026-03-27)
 
 - Added input validation for message length in the red channel `reveal()` function
-  ([#66](https://github.com/cedricbonhomme/Stegano/pull/66)).
+  (GitHub PR #66).
 - Updated dependencies.
 
 
@@ -93,7 +93,7 @@
 ### 2.0.0 (2025-06-22)
 
 - Added functions for hiding/revealing messages in PCM encoded .wav files.
-  ([#54](https://github.com/cedricbonhomme/Stegano/pull/54))
+  (GitHub PR #54)
 - Improved typing.
 - Updated dependencies.
 
@@ -143,7 +143,7 @@
 
 - Reduced memory footprint and processing speed,
   the modules ``lsb`` and ``lsbset`` have been merged
-  ([PR #34](https://github.com/cedricbonhomme/Stegano/pull/34)).
+  (GitHub PR #34).
 
 
 ### 0.10.2 (2022-01-13)
@@ -159,7 +159,7 @@
 ### 0.10.0 (2021-11-29)
 
 - new: Implemented Shi-Tomashi corner generator
-  ([PR #32](https://github.com/cedricbonhomme/Stegano/pull/32)).
+  (GitHub PR #32).
   Implemented by thundersparkf (see CONTRIBUTORS.md file).
 
 
@@ -193,15 +193,15 @@
 ### 0.9.4 (2019-06-05)
 
 - new: Implemented LFSR generator (with tests and CLI)
-  ([PR #27](https://github.com/cedricbonhomme/Stegano/pull/27))
+  (GitHub PR #27)
 - new: Implemented Ackermann generators CLI interface
-  ([PR #26](https://github.com/cedricbonhomme/Stegano/pull/26))
+  (GitHub PR #26)
 - new: The Ackermann functions are not actual generators
-  ([#24](https://github.com/cedricbonhomme/Stegano/issues/24))
+  (GitHub issue #24)
 - new: add a shift parameter for the lsbmodule
-  ([#25](https://github.com/cedricbonhomme/Stegano/issues/25))
+  (GitHub issue #25)
 - fix: lsbset.hide cause .png transparent area lost
-  ([#23](https://github.com/cedricbonhomme/Stegano/issues/23))
+  (GitHub issue #23)
 
 
 ### 0.9.3 (2019-04-10)

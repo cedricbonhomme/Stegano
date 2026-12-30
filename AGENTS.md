@@ -8,21 +8,21 @@ These rules come from the "Use of AI and LLM tools" section of
 [CONTRIBUTING.md](CONTRIBUTING.md). They are mandatory. Read CONTRIBUTING.md too: it
 is the reference, and it wins if the two files ever disagree.
 
-- **Work from an issue.** A change should follow an issue that explains its rationale
+- **Work from a ticket.** A change should follow a ticket that explains its rationale
   (the problem, why it matters, the proposed approach); only small fixes can skip it.
 - **Stay in scope.** Keep changes minimal and focused on the task. Do not reformat,
   rename, or rewrite unrelated code or comments.
 - **Check what you produce.** Run `python -m unittest discover -v` and `mypy stegano`
   before handing your work over, and say plainly what you could not verify. The human
   you work with must read, understand and test every change before submitting it:
-  vibe-coded pull requests are closed.
+  vibe-coded patches are rejected.
 - **Make it explainable.** Explain every change to the human you work with. Reviewers
-  may ask them to explain any part of it, and a pull request whose author cannot is
-  closed. Do not write their answers to review comments for them to paste.
-- **A human reviews and submits.** Never open a pull request or an issue on your own;
-  the decision is the human's, after they have reviewed your work. Pull requests
-  opened by an agent without a human author who reviewed them are closed.
-- **Report only what was reproduced.** When you help write an issue, the human must
+  may ask them to explain any part of it, and a patch whose author cannot is
+  rejected. Do not write their answers to review comments for them to paste.
+- **A human reviews and submits.** Never send a patch or open a ticket on your own;
+  the decision is the human's, after they have reviewed your work. Patches sent by an
+  agent without a human author who reviewed them are rejected.
+- **Report only what was reproduced.** When you help write a ticket, the human must
   have reproduced the problem. Never present an unverified finding as a confirmed one.
 - **Say so.** End every commit you author with a `Co-Authored-By` trailer naming the
   model and its version, for example:
@@ -31,11 +31,9 @@ is the reference, and it wins if the two files ever disagree.
   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
   ```
 
-  When you draft a pull request description, follow
-  [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) and keep all its
-  sections, and mention that a significant part of the change was generated with an AI
-  tool. Never tick the box "I have read, understood and tested every change": it is
-  the human's own statement, leave it for them.
+  When you draft the message sent with a patch, mention that a significant part of the
+  change was generated with an AI tool. Never write "I have read, understood and tested
+  every change" yourself: it is the human's own statement, leave it for them.
 - **One summary for tools.** [ai-policy.yaml](ai-policy.yaml) is a machine-readable
   summary of the rules on AI. When you change these rules, update it too. If the two
   disagree, CONTRIBUTING.md wins.

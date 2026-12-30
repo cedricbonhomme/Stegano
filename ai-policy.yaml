@@ -24,11 +24,11 @@ autonomousAgents:
   allowed: false           # a human reviews and submits
 
 disclosureFormat:
-  method: [commit-trailer, pr-template]
+  method: [commit-trailer, free-text]
   trailer: "Co-Authored-By:"
   content: [model]
   notes: The trailer names the model and its version.
 
 enforcement:
   mechanism: [maintainer-review]
-  consequence: A pull request that was never really reviewed by its author, or opened by an agent on its own, will be closed.
+  consequence: A patch that was never really reviewed by its author, or sent by an agent on its own, will be rejected.
