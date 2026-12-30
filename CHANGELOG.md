@@ -7,6 +7,10 @@
 - Python 3.11 or later is now required, as for Pillow 13.
 - The project is now hosted on [SourceHut](https://sr.ht/~cedric/stegano), and
   its documentation on [man.sr.ht](https://man.sr.ht/~cedric/stegano/).
+- Fixed the command `stegano-steganalysis-statistics`, which always crashed. It
+  now displays the statistics, or writes them to a text file with `-o`.
+- The steganalysis by statistics now also accepts grayscale images, and images
+  with transparency or with a palette.
 
 
 ### 3.0.0 (2026-07-19)

@@ -34,11 +34,35 @@ except Exception:
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="stegano-steganalysis-parity")
-    parser.add_argument("-i", "--input", dest="input_image_file", help="Image file")
-    parser.add_argument("-o", "--output", dest="output_image_file", help="Image file")
+    parser = argparse.ArgumentParser(prog="stegano-steganalysis-statistics")
+    parser.add_argument(
+        "-i",
+        "--input",
+        dest="input_image_file",
+        required=True,
+        help="Input image file.",
+    )
+    parser.add_argument(
+        "-o",
+        "--output",
+        dest="output_file",
+        help="Output text file (default: standard output).",
+    )
     arguments = parser.parse_args()
 
     input_image_file = Image.open(arguments.input_image_file)
-    output_image = statistics.steganalyse(input_image_file)
-    output_image.save(arguments.output_image_file)
+    least_common, most_common = statistics.steganalyse(input_image_file)
+
+    is_grayscale = Image.getmodebase(input_image_file.mode) == "L"
+    channel = "gray" if is_grayscale else "red"
+    report = f"Least common values of the {channel} channel:\n"
+    report += "    " + ", ".join(str(value) for value in least_common) + "\n"
+    report += f"Most common values of the {channel} channel:\n"
+    for value, pixels in most_common:
+        report += f"    {value}: {pixels} pixels\n"
+
+    if arguments.output_file:
+        with open(arguments.output_file, "w") as f:
+            f.write(report)
+    else:
+        print(report, end="")

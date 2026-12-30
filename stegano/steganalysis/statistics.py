@@ -30,13 +30,18 @@ from collections import Counter, OrderedDict
 def steganalyse(img):
     """
     Steganlysis of the LSB technique.
+
+    Uses the red channel of the image, or its gray levels if it is grayscale.
     """
+    if img.mode in ("P", "CMYK"):
+        # The first channel is an index in the palette, or the cyan.
+        img = img.convert("RGB")
+    channel = img.getchannel(0)
     width, height = img.size
     colours_counter: typing.Counter[int] = Counter()
     for row in range(height):
         for col in range(width):
-            r, g, b = img.getpixel((col, row))
-            colours_counter[r] += 1
+            colours_counter[channel.getpixel((col, row))] += 1
 
     most_common = colours_counter.most_common(10)
     dict_colours = OrderedDict(

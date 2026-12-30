@@ -24,11 +24,17 @@ __date__ = "$Date: 2019/06/06 $"
 __revision__ = "$Date: 2019/06/06 $"
 __license__ = "GPLv3"
 
+import contextlib
+import io
+import os
+import tempfile
 import unittest
+from unittest import mock
 
 from PIL import Image, ImageChops
 
 from stegano import lsb
+from stegano.console import statistics as statistics_command
 from stegano.steganalysis import parity, statistics
 
 
@@ -60,6 +66,44 @@ class TestSteganalysis(unittest.TestCase):
         target = file.read()
         file.close()
         self.assertEqual(stats, target)
+
+    def test_statistics_modes(self):
+        """Test that stegano.steganalysis.statistics works with other modes than RGB"""
+        rgba = Image.open("./tests/sample-files/transparent.png")
+        grayscale = Image.open("./tests/sample-files/Lenna-grayscale.png")
+        palette = rgba.convert("RGB").quantize(16)
+        images = {
+            "RGBA": rgba,
+            "L": grayscale,
+            "LA": grayscale.convert("LA"),
+            "P": palette,
+            "CMYK": rgba.convert("RGB").convert("CMYK"),
+        }
+        for mode, image in images.items():
+            with self.subTest(mode=mode):
+                self.assertEqual(image.mode, mode)
+                self.assertEqual(
+                    statistics.steganalyse(image),
+                    statistics.steganalyse(image.convert("RGB")),
+                )
+
+    def test_statistics_command(self):
+        """Test the output of the command stegano-steganalysis-statistics"""
+        command = ["stegano-steganalysis-statistics"]
+        command += ["-i", "./tests/sample-files/Lenna.png"]
+
+        stdout = io.StringIO()
+        with mock.patch("sys.argv", command), contextlib.redirect_stdout(stdout):
+            statistics_command.main()
+        self.assertIn("    58, 56, 54, 57, ", stdout.getvalue())
+        self.assertIn("    224: 4327 pixels\n", stdout.getvalue())
+
+        with tempfile.TemporaryDirectory() as directory:
+            output_file = os.path.join(directory, "statistics.txt")
+            with mock.patch("sys.argv", command + ["-o", output_file]):
+                statistics_command.main()
+            with open(output_file) as f:
+                self.assertEqual(f.read(), stdout.getvalue())
 
 
 if __name__ == "__main__":

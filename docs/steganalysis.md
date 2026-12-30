@@ -17,3 +17,14 @@ stegano-steganalysis-parity -i ./surprise.png -o ./surprise_st_secret.png
 # Reveal with Sieve of Eratosthenes
 stegano-lsb reveal -i ./surprise.png --generator eratosthenes
 ```
+
+# Statistics
+
+Display the least and the most common values of the red channel of an image, or of
+its gray levels if it is a grayscale image:
+
+```bash
+stegano-steganalysis-statistics -i ./tests/sample-files/Lenna.png
+```
+
+Use `-o` to write the result to a text file.
