@@ -1,6 +1,6 @@
 # Tasks of the maintainers. Run `make` to list them.
 
-REMOTES = sourcehut origin gitlab codeberg
+REMOTES = sourcehut origin gitlab codeberg tangled
 DOCS_REMOTE = sourcehut
 GITHUB_REPO = cedricbonhomme/Stegano
 
