@@ -20,9 +20,6 @@ dist/*
 .mypy_cache/
 .cache/
 
-# sphinx
-docs/_build
-
 # Emacs
 eproject.cfg
 

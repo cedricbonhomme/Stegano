@@ -7,11 +7,25 @@ Install Stegano in a Python virtual environment with poetry, and install the Git
 hook scripts:
 
 ```bash
-$ git clone https://github.com/cedricbonhomme/Stegano.git
-$ cd Stegano/
+$ git clone https://git.sr.ht/~cedric/stegano
+$ cd stegano/
 $ poetry install
 $ pre-commit install
 ```
+
+The project is hosted on [SourceHut](https://sr.ht/~cedric/stegano). Report the bugs on
+the [ticket tracker](https://todo.sr.ht/~cedric/stegano), and send the patches to the
+[mailing list](https://lists.sr.ht/~cedric/public-inbox), with
+[git send-email](https://git-send-email.io):
+
+```bash
+$ git config sendemail.to "~cedric/public-inbox@lists.sr.ht"
+$ git config format.subjectPrefix "PATCH stegano"
+$ git send-email HEAD^
+```
+
+Pull requests on the [GitHub mirror](https://github.com/cedricbonhomme/Stegano) are also
+accepted. In this document, what is said of a pull request applies to a patch too.
 
 Before opening a pull request, run the tests and the type checker:
 

@@ -73,12 +73,32 @@ pre-commit run --all-files
 pre-commit install
 ```
 
-### Building Documentation
+### Maintainer Tasks
 ```bash
-cd docs
-pip install -r requirements.txt
-make html
+# List the tasks of the Makefile
+make
+
+# Publish docs/ on man.sr.ht
+make docs
 ```
+
+`make push`, `make docs` and `make release` publish: only the maintainer runs them.
+
+## Hosting
+
+The project is hosted on SourceHut: [project page](https://sr.ht/~cedric/stegano),
+[code](https://git.sr.ht/~cedric/stegano),
+[tickets](https://todo.sr.ht/~cedric/stegano). The workflows in `.github/` only run for
+what is pushed to the GitHub mirror. Publishing a GitHub release uploads the package to
+PyPI.
+
+## Documentation
+
+`docs/` is the [wiki](https://man.sr.ht/~cedric/stegano/) of the project on man.sr.ht,
+which serves the root of the `wiki` branch. This branch is generated from `docs/` by
+`git subtree`: never commit to it directly. man.sr.ht only serves Markdown files and
+images, so link to git.sr.ht for the other files. The title of a page is in its front
+matter, and its sections start at `#`.
 
 ## Architecture
 

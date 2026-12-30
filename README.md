@@ -2,7 +2,7 @@
 
 [![Workflow](https://github.com/cedricbonhomme/Stegano/workflows/Python%20application/badge.svg?style=flat-square)](https://github.com/cedricbonhomme/Stegano/actions?query=workflow%3A%22Python+application%22)
 
-[Stegano](https://github.com/cedricbonhomme/Stegano), a pure Python Steganography
+[Stegano](https://sr.ht/~cedric/stegano), a pure Python Steganography
 module.
 
 Steganography is the art and science of writing hidden messages in such a way
@@ -33,7 +33,7 @@ separate virtualenvs to shield them from your system and each other.
 
 ## Usage
 
-A [tutorial](https://stegano.readthedocs.io) is available.
+A [tutorial](https://man.sr.ht/~cedric/stegano/) is available.
 
 
 ## Use Stegano as a library in your Python program
@@ -115,6 +115,13 @@ recommend you to install it in a Python virtual environment with poetry.
 
 Please read the [contribution guide](CONTRIBUTING.md) first, including its rules on
 AI-assisted contributions.
+
+- [project page](https://sr.ht/~cedric/stegano) and
+  [source code](https://git.sr.ht/~cedric/stegano) on SourceHut;
+- report the bugs on the [ticket tracker](https://todo.sr.ht/~cedric/stegano);
+- send the patches to the [mailing list](https://lists.sr.ht/~cedric/public-inbox).
+
+The [GitHub repository](https://github.com/cedricbonhomme/Stegano) is a mirror.
 
 
 ## Donations

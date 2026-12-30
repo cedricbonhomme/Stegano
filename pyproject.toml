@@ -25,10 +25,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/cedricbonhomme/Stegano"
-Changelog = "https://github.com/cedricbonhomme/Stegano/blob/master/CHANGELOG.md"
-Repository = "https://github.com/cedricbonhomme/Stegano"
-Documentation = "https://stegano.readthedocs.io"
+Homepage = "https://sr.ht/~cedric/stegano"
+Changelog = "https://git.sr.ht/~cedric/stegano/tree/master/item/CHANGELOG.md"
+Repository = "https://git.sr.ht/~cedric/stegano"
+Documentation = "https://man.sr.ht/~cedric/stegano/"
+Issues = "https://todo.sr.ht/~cedric/stegano"
 
 [project.scripts]
 stegano-lsb = "stegano.console.lsb:main"
@@ -47,10 +48,11 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Topic :: Security",
     "Operating System :: POSIX :: Linux",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)"
 ]
 include = [
@@ -65,7 +67,6 @@ include = [
 mypy = "^1.8.0"
 flake8 = "^6.0.0"
 nose2 = "^0.14.0"
-Sphinx = "^6.2.1"
 pre-commit = "^3.6.0"
 
 
