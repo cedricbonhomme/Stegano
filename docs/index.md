@@ -2,6 +2,8 @@
 title: Stegano
 ---
 
+![Stegano: hide messages in images and audio files](_static/images/banner.svg)
+
 [Stegano](https://sr.ht/~cedric/stegano) is a pure Python
 [steganography](https://en.wikipedia.org/wiki/Steganography) module.
 
