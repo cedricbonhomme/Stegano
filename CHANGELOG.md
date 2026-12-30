@@ -1,6 +1,6 @@
 ## Release History
 
-### Unreleased
+### 3.1.0 (unreleased)
 
 - Security: Stegano now requires Pillow 13, which fixes many vulnerabilities in
   the decoding and the encoding of images.

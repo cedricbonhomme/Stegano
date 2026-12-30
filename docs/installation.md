@@ -3,7 +3,7 @@ title: Installation
 ---
 
 ```bash
-$ poetry install Stegano
+$ poetry add stegano
 ```
 
 You will be able to use Stegano in your Python programs

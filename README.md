@@ -16,7 +16,7 @@ Steganography is often used with cryptography.
 
 
 ```bash
-$ poetry install stegano
+$ poetry add stegano
 ```
 
 You will be able to use Stegano in your Python programs.
