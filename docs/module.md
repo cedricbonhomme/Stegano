@@ -112,6 +112,30 @@ True
 303
 ```
 
+# WAV audio files
+
+The message is hidden in the least significant bit of the audio samples. Only
+uncompressed (PCM) WAV files are supported.
+
+Unlike the techniques for images, `hide()` returns nothing: it writes the result to the
+output file given as third argument.
+
+```python
+Python 3.11.0 (main, Oct 31 2022, 15:15:22) [GCC 12.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from stegano import wav
+>>> wav.hide("./tests/sample-files/free-software-song.wav", "Hello world!", "./song-secret.wav")
+>>> print(wav.reveal("./song-secret.wav"))
+Hello world!
+```
+
+**Never use the same file as input and output**: its content would be lost.
+
+The default encoding is UTF-8. To use UTF-32LE, give `encoding="UTF-32LE"` to both
+`hide()` and `reveal()`. The message is limited to 255 bytes, see the [limits](limits.md).
+
+There is no command line tool for this technique.
+
 # Description field of the image
 
 For JPEG and TIFF images.

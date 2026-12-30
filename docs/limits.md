@@ -37,8 +37,13 @@ images only, and the message is lost if the metadata of the image are removed.
 An error is raised when the message is too long.
 
 Sizes in bytes are those of the encoded message. In UTF-8, an accented letter takes 2
-bytes and an emoji usually 4. In UTF-32LE, every character takes 4 bytes. A file hidden
+bytes and an emoji usually 4, except with the reversible technique, where every accepted
+character takes 1 byte. In UTF-32LE, every character takes 4 bytes. A file hidden
 with `stegano-lsb hide -f` is first encoded in base64, which makes it a third larger.
+
+The reversible technique needs at least one value between 0 and 255 which no pixel uses.
+Some images, often photos, have none: `hide()` and `capacity()` then raise a `ValueError`.
+The image must be in grayscale, RGB or RGBA.
 
 ## Effect of the generators
 
@@ -65,6 +70,9 @@ If a generator runs out of pixels, `lsb.hide()` raises an `IndexError`.
 The red channel technique stores one character per pixel, as a value between 0 and 255.
 Other characters, such as emojis, are replaced **without any error**: `Noël 🍕` is
 revealed as `Noël ÿ`. Use another technique for these messages.
+
+The reversible technique only accepts characters up to U+00FF with the UTF-8 encoding, and
+raises a `ValueError` for the others. Use the UTF-32LE encoding for these messages.
 
 The other techniques support all the Unicode characters.
 

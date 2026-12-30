@@ -18,7 +18,9 @@ Stegano implements these methods of hiding:
 - using the red portion of a pixel to hide ASCII messages;
 - using the [Least Significant Bit](https://en.wikipedia.org/wiki/Least_significant_bit) (LSB) technique;
 - using the LSB technique with sets based on generators (Sieve for Eratosthenes, Fermat, Mersenne numbers, etc.);
-- using the description field of the image (JPEG and TIFF).
+- using the description field of the image (JPEG and TIFF);
+- using histogram shifting, a *reversible* technique: the original image can be recovered exactly;
+- using the LSB of the samples of an audio file (WAV).
 
 Moreover some methods of [steganalysis](https://en.wikipedia.org/wiki/Steganalysis) are provided:
 

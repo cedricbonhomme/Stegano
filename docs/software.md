@@ -233,3 +233,92 @@ $ stegano-red hide -i ./tests/sample-files/Lenna.png -m 'Basic steganography tec
 $ stegano-red reveal -i ~/Lenna1.png
 Basic steganography technique.
 ```
+
+# The command `stegano-rdh`
+
+Hide and reveal a text message with histogram shifting. This technique is *reversible*:
+the original image can be recovered exactly from the image which contains the message.
+
+## Display help
+
+```bash
+$ stegano-rdh --help
+usage: stegano-rdh [-h] {hide,reveal,recover} ...
+
+positional arguments:
+  {hide,reveal,recover}
+                        sub-command help
+    hide                Hide a message with histogram shifting.
+    reveal              Reveal a hidden message.
+    recover             Losslessly recover the original cover image.
+
+options:
+  -h, --help            show this help message and exit
+```
+
+```bash
+$ stegano-rdh hide --help
+usage: stegano-rdh hide [-h] -i INPUT_IMAGE_FILE [-e {UTF-8,UTF-32LE}] -m SECRET_MESSAGE -o OUTPUT_IMAGE_FILE
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT_IMAGE_FILE, --input INPUT_IMAGE_FILE
+                        Input (cover) image file.
+  -e {UTF-8,UTF-32LE}, --encoding {UTF-8,UTF-32LE}
+                        Encoding of the message to hide. UTF-8 (default) or UTF-32LE.
+  -m SECRET_MESSAGE     Your secret message to hide.
+  -o OUTPUT_IMAGE_FILE, --output OUTPUT_IMAGE_FILE
+                        Output image containing the secret.
+```
+
+```bash
+$ stegano-rdh reveal --help
+usage: stegano-rdh reveal [-h] -i INPUT_IMAGE_FILE [-e {UTF-8,UTF-32LE}]
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT_IMAGE_FILE, --input INPUT_IMAGE_FILE
+                        Input image file.
+  -e {UTF-8,UTF-32LE}, --encoding {UTF-8,UTF-32LE}
+                        Encoding of the message to reveal. UTF-8 (default) or UTF-32LE.
+```
+
+```bash
+$ stegano-rdh recover --help
+usage: stegano-rdh recover [-h] -i INPUT_IMAGE_FILE -o OUTPUT_IMAGE_FILE
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT_IMAGE_FILE, --input INPUT_IMAGE_FILE
+                        Input stego image file.
+  -o OUTPUT_IMAGE_FILE, --output OUTPUT_IMAGE_FILE
+                        Output file for the recovered cover image.
+```
+
+## Hide and reveal a text message
+
+```bash
+$ stegano-rdh hide -i ./tests/sample-files/Lenna-grayscale.png -m 'Hello World!' -o ./Lenna_enc.png
+$ stegano-rdh reveal -i ./Lenna_enc.png
+Hello World!
+```
+
+With the default encoding, UTF-8, the message can only contain characters up to U+00FF,
+such as accented letters. Use UTF-32LE for the others, both to hide and to reveal:
+
+```bash
+$ stegano-rdh hide -i ./tests/sample-files/Lenna-grayscale.png -m 'I love 🍕 and 🍫.' -e UTF-32LE -o ./Lenna_enc.png
+$ stegano-rdh reveal -i ./Lenna_enc.png -e UTF-32LE
+I love 🍕 and 🍫.
+```
+
+## Recover the original image
+
+```bash
+$ stegano-rdh recover -i ./Lenna_enc.png -o ./Lenna_original.png
+```
+
+The pixels of `Lenna_original.png` are identical to those of the original image. The files
+themselves can differ, because the image is saved again.
+
+See the [limits](limits.md) of this technique.
