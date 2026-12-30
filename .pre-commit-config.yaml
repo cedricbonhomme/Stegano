@@ -34,3 +34,7 @@ repos:
     rev: v2.10.0
     hooks:
       -   id: pip-audit
+          # Audit the dependencies of Stegano, not the environment of the hook.
+          # CVE-2026-137940 only affects ImageMath, which Stegano does not use: to be
+          # removed when Pillow 13.1.0 is required.
+          args: ["--ignore-vuln", "CVE-2026-137940", "."]

@@ -1,5 +1,14 @@
 ## Release History
 
+### Unreleased
+
+- Security: Stegano now requires Pillow 13, which fixes many vulnerabilities in
+  the decoding and the encoding of images.
+- Python 3.11 or later is now required, as for Pillow 13.
+- The project is now hosted on [SourceHut](https://sr.ht/~cedric/stegano), and
+  its documentation on [man.sr.ht](https://man.sr.ht/~cedric/stegano/).
+
+
 ### 3.0.0 (2026-07-19)
 
 - Fixed silent corruption of LSB messages containing Unicode code points

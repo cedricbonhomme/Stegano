@@ -28,8 +28,8 @@ Not all functionalities of Stegano are covered.
 
 # Requirements
 
-- [Python](https://www.python.org) 3;
-- [Pillow](https://pypi.org/project/pillow/);
+- [Python](https://www.python.org) 3.11 or later;
+- [Pillow](https://pypi.org/project/pillow/) 13;
 - [piexif](https://pypi.org/project/piexif/).
 
 # Tutorial
