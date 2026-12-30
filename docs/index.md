@@ -32,7 +32,9 @@ Not all functionalities of Stegano are covered.
 
 - [Python](https://www.python.org) 3.11 or later;
 - [Pillow](https://pypi.org/project/pillow/) 13;
-- [piexif](https://pypi.org/project/piexif/).
+- [piexif](https://pypi.org/project/piexif/);
+- [opencv-python](https://pypi.org/project/opencv-python/);
+- [crayons](https://pypi.org/project/crayons/).
 
 # Tutorial
 
@@ -40,6 +42,7 @@ Not all functionalities of Stegano are covered.
 - [Using Stegano as a Python module](module.md)
 - [Using Stegano in command line](software.md)
 - [Steganalysis](steganalysis.md)
+- [Limits and compatibility](limits.md)
 
 You can have a look at the
 [unit tests](https://git.sr.ht/~cedric/stegano/tree/master/item/tests).

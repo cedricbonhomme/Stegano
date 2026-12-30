@@ -101,16 +101,13 @@ $ stegano-lsb reveal --generator mersenne -i ./surprise.png
 # Try to reveal with fermat numbers
 $ stegano-lsb reveal --generator fermat -i ./surprise.png
 
-# Try to reveal with carmichael numbers
-$ stegano-lsb reveal --generator carmichael -i ./surprise.png
-
 # Try to reveal with Sieve of Eratosthenes
 $ stegano-lsb reveal --generator eratosthenes -i ./surprise.png
 ```
 
 Sometimes it can be useful to skip the first values of a set. For example if you want
-to hide several messages or because due to the selected generator
-(Fibonacci starts with 0, 1, 1, etc.). Or maybe you just want to add more complexity.
+to hide several messages, or because of the selected generator
+(Fibonacci starts with 1, 2, 3, 5, etc.). Or maybe you just want to add more complexity.
 In this case, simply use the optional arguments `--shift` or `-s`:
 
 ```bash
@@ -124,12 +121,28 @@ Shifted secret message
 ```bash
 $ stegano-lsb list-generators
 Generator id:
+    LFSR
+Desciption:
+    LFSR generator of the given size
+    https://en.wikipedia.org/wiki/Linear-feedback_shift_register
+
+Generator id:
     ackermann
+Desciption:
+    Ackermann encapsulated in a generator.
+
+Generator id:
+    ackermann_fast
 Desciption:
     Ackermann number.
 
 Generator id:
     ackermann_naive
+Desciption:
+    Naive Ackermann encapsulated in a generator.
+
+Generator id:
+    ackermann_slow
 Desciption:
     Ackermann number.
 
@@ -179,6 +192,12 @@ Generator id:
 Desciption:
     Generate 2^p - 1, where p is prime.
     https://oeis.org/A001348
+
+Generator id:
+    shi_tomashi
+Desciption:
+    Shi-Tomachi corner generator of the given points
+    https://docs.opencv.org/4.x/d4/d8c/tutorial_py_shi_tomasi.html
 
 Generator id:
     triangular_numbers

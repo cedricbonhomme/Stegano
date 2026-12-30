@@ -35,16 +35,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 # Try to decode with another generator
 >>> message = lsb.reveal("./image.png", generators.fibonacci())
 Traceback (most recent call last):
-File "/Users/flavien/.local/share/virtualenvs/Stegano-sY_cwr69/bin/stegano-lsb", line 6, in <module>
-    sys.exit(main())
-File "/Users/flavien/Perso/dev/Stegano/bin/lsb.py", line 190, in main
-    img_encoded = lsb.hide(
-File "/Users/flavien/Perso/dev/Stegano/stegano/lsb/lsb.py", line 63, in hide
-    hider.encode_pixel((col, row))
-File "/Users/flavien/Perso/dev/Stegano/stegano/tools.py", line 165, in encode_pixel
-    r, g, b, *a = self.encoded_image.getpixel(coordinate)
-File "/Users/flavien/.local/share/virtualenvs/Stegano-sY_cwr69/lib/python3.10/site-packages/PIL/Image.py", line 1481, in getpixel
-    return self.im.getpixel(xy)
+  ...
 IndexError: image index out of range
 
 # Decode with Eratosthenes
@@ -58,40 +49,33 @@ IndexError: image index out of range
 >>> for generator in all_generators:
 ...     print(generator[0], generator[1].__doc__)
 ...
-Dead_Man_Walking None
-OEIS_A000217
-    http://oeis.org/A000217
-    Triangular numbers: a(n) = C(n+1,2) = n(n+1)/2 = 0+1+2+...+n.
+LFSR LFSR generator of the given size
+    https://en.wikipedia.org/wiki/Linear-feedback_shift_register
 
-ackermann
-    Ackermann number.
+ackermann Ackermann encapsulated in a generator.
+ackermann_fast Ackermann number.
+ackermann_naive Naive Ackermann encapsulated in a generator.
+ackermann_slow Ackermann number.
+carmichael Composite numbers n such that a^(n-1) == 1 (mod n) for every a coprime
+    to n.
+    https://oeis.org/A002997
 
-carmichael None
-eratosthenes
-    Generate the prime numbers with the sieve of Eratosthenes.
+composite Generate the composite numbers using the sieve of Eratosthenes.
+    https://oeis.org/A002808
 
-eratosthenes_composite
-    Generate the composite numbers with the sieve of Eratosthenes.
+eratosthenes Generate the prime numbers with the sieve of Eratosthenes.
+    https://oeis.org/A000040
 
-fermat
-    Generate the n-th Fermat Number.
+fermat Generate the n-th Fermat Number.
+    https://oeis.org/A000215
 
-fibonacci
-    A generator for Fibonacci numbers, goes to next number in series on each call.
-    This generator start at 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, ...
-    See: http://oeis.org/A000045
+fibonacci Generate the sequence of Fibonacci.
+    https://oeis.org/A000045
 
-identity
-    f(x) = x
-
-log_gen
-    Logarithmic generator.
-
-mersenne
-    Generate 2^n-1.
-
-syracuse
-    Generate the sequence of Syracuse.
+identity f(x) = x
+log_gen Logarithmic generator.
+mersenne Generate 2^p - 1, where p is prime.
+    https://oeis.org/A001348
 
 shi_tomashi Shi-Tomachi corner generator of the given points
     https://docs.opencv.org/4.x/d4/d8c/tutorial_py_shi_tomasi.html
@@ -138,5 +122,8 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> from stegano import exifHeader
 >>> secret = exifHeader.hide("./tests/sample-files/20160505T130442.jpg",
                         "./image.jpg", secret_message="Hello world!")
->>> print(exifHeader.reveal("./image.jpg"))
+>>> exifHeader.reveal("./image.jpg")
+b'Hello world!'
 ```
+
+`reveal()` returns bytes: use `.decode()` to get a string.
