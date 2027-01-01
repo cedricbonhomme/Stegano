@@ -119,7 +119,7 @@ AI-assisted contributions.
 - [project page](https://sr.ht/~cedric/stegano) and
   [source code](https://git.sr.ht/~cedric/stegano) on SourceHut;
 - report the bugs on the [ticket tracker](https://todo.sr.ht/~cedric/stegano);
-- send the patches to the [mailing list](https://lists.sr.ht/~cedric/public-inbox).
+- send the patches to the [mailing list](https://lists.sr.ht/~cedric/stegano-devel).
 
 The [GitHub repository](https://github.com/cedricbonhomme/Stegano) is a mirror.
 

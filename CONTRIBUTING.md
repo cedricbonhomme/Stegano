@@ -9,30 +9,26 @@ hook scripts:
 ```bash
 $ git clone https://git.sr.ht/~cedric/stegano
 $ cd stegano/
-$ poetry install
-$ pre-commit install
+$ poetry install --with dev
+$ poetry run pre-commit install
 ```
 
 The project is hosted on [SourceHut](https://sr.ht/~cedric/stegano). Report the bugs on
 the [ticket tracker](https://todo.sr.ht/~cedric/stegano), and send the patches to the
-[mailing list](https://lists.sr.ht/~cedric/public-inbox), with
-[git send-email](https://git-send-email.io):
+[mailing list](https://lists.sr.ht/~cedric/stegano-devel), with
+[git send-email](https://git-send-email.io), after running the tests, the type checker
+and the hooks:
 
 ```bash
-$ git config sendemail.to "~cedric/public-inbox@lists.sr.ht"
-$ git config format.subjectPrefix "PATCH stegano"
-$ git send-email HEAD^
+$ poetry run python -m unittest discover -v
+$ poetry run mypy stegano
+$ poetry run pre-commit run --all-files
+$ git config sendemail.to "~cedric/stegano-devel@lists.sr.ht"
+$ git send-email origin/master
 ```
 
 The [GitHub repository](https://github.com/cedricbonhomme/Stegano) is only a mirror: it
 does not accept issues or pull requests.
-
-Before sending a patch, run the tests and the type checker:
-
-```bash
-$ python -m unittest discover -v
-$ mypy stegano
-```
 
 A patch is much more welcome when it follows a ticket that explains the rationale: the
 problem or the need, why it matters, and the approach you propose. Reference the ticket
