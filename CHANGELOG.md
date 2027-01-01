@@ -1,6 +1,6 @@
 ## Release History
 
-### 3.1.0 (unreleased)
+### 3.1.0 (2027-01-01)
 
 - Security: Stegano now requires Pillow 13, which fixes many vulnerabilities in
   the decoding and the encoding of images.
@@ -11,6 +11,8 @@
   now displays the statistics, or writes them to a text file with `-o`.
 - The steganalysis by statistics now also accepts grayscale images, and images
   with transparency or with a palette.
+- The generator `shi_tomashi` now raises a `ValueError` when the image cannot be
+  read, instead of an obscure OpenCV error.
 
 
 ### 3.0.0 (2026-07-19)
