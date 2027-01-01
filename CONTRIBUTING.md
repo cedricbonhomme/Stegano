@@ -78,6 +78,5 @@ If you are an AI agent: follow the principles of this document, keep your change
 minimal and within the scope of the task, and leave the decision to send a patch to
 the human you work with, after they have reviewed your changes.
 
-These rules are repeated in [AGENTS.md](AGENTS.md), which every AI agent reads, and
-summarised for tools in [ai-policy.yaml](ai-policy.yaml). This section is the
-reference: keep the two other files in step when you change it.
+These rules are summarised for tools in [ai-policy.yaml](ai-policy.yaml). This section
+is the reference: keep that file in step when you change it.
