@@ -177,6 +177,11 @@ class TestGenerators(unittest.TestCase):
         res = np.testing.assert_allclose(corners, test_file_reshaped, rtol=1e-0, atol=0)  # type: ignore
         self.assertIsNone(res)
 
+    def test_shi_tomashi_with_unreadable_image(self):
+        """Test the Shi Tomashi generator with a file that does not exist"""
+        with self.assertRaises(ValueError):
+            next(generators.shi_tomashi("tests/sample-files/missing.png"))
+
     @staticmethod
     def shi_tomashi_reconfigure(
         file_name: str,

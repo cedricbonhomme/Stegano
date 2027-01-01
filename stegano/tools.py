@@ -146,7 +146,9 @@ class Hider:
 
         # Pre-compute pixel access and mode for performance
         self._is_rgba = self.encoded_image.mode == "RGBA"
-        self._pixels = self.encoded_image.load()
+        pixels = self.encoded_image.load()
+        assert pixels is not None, "the pixels of the image are not accessible"
+        self._pixels = pixels
 
         # The payload is the byte-length prefix "<n>:" followed by the
         # message encoded to bytes, 8 bits per byte.
@@ -214,7 +216,9 @@ class Revealer:
 
         # Pre-compute pixel access and mode for performance
         self._is_rgba = self.encoded_image.mode == "RGBA"
-        self._pixels = self.encoded_image.load()
+        pixels = self.encoded_image.load()
+        assert pixels is not None, "the pixels of the image are not accessible"
+        self._pixels = pixels
 
     def decode_pixel(self, coordinate: tuple):
         # Use direct pixel access for performance

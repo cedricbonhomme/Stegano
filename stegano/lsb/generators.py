@@ -237,6 +237,8 @@ def shi_tomashi(
     https://docs.opencv.org/4.x/d4/d8c/tutorial_py_shi_tomasi.html
     """
     image = cv2.imread(image_path)
+    if image is None:
+        raise ValueError(f"Impossible to read the image: {image_path}")
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     corners: np.ndarray = cv2.goodFeaturesToTrack(
         gray, max_corners, quality, min_distance
