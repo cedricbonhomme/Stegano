@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 # Stegano - Stegano is a pure Python steganography module.
-# Copyright (C) 2010-2017  Cédric Bonhomme - https://www.cedricbonhomme.org
+# Copyright (C) 2010-2027  Cédric Bonhomme - https://www.cedricbonhomme.org
 #
 # For more information : https://sr.ht/~cedric/stegano
 #
